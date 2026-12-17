@@ -1,0 +1,40 @@
+name: Generate profile SVG
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"      # every 12 hours
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths-ignore: [ profile.svg ]
+
+concurrency:
+  group: profile-svg
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python main.py --test
+      - name: Generate SVG
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          FALLBACK_TOKEN: ${{ github.token }}
+          USER_NAME: ${{ github.repository_owner }}
+        run: python main.py
+      - name: Commit updated SVG
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add profile.svg
+          git diff --quiet --cached || git commit -m "chore: refresh profile stats"
+          git pull --rebase -q && git push

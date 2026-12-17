@@ -1,0 +1,114 @@
+<svg viewBox="0 0 860 820" width="860" height="820" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t">
+  <title id="t">Wanted poster for Abdul Basit, full-stack developer (GitHub {{LOGIN}}), with live GitHub stats, a spinning devil fruit and a breaking ASCII sea</title>
+  <style>
+    {{FONTS}}
+    text { font-family: 'JBM', ui-monospace, monospace; font-weight: 700; fill: #e9dcc0; }
+    .rye { font-family: 'Rye', Georgia, serif; font-weight: 400; }
+    .doa { font-size: 13px; letter-spacing: .34em; fill: #a89a7c; }
+    .epi { font-size: 13px; fill: #a89a7c; }
+    .lbl { font-size: 10px; letter-spacing: .14em; fill: #8f846d; }
+    .val { font-size: 18px; fill: #e9dcc0; }
+    .bty { font-family: 'Rye', Georgia, serif; font-weight: 400; font-size: 44px; fill: #a77bff; }
+    .chip rect { fill: #1d1a27; stroke: #4a3a73; }
+    .chip text { font-size: 11px; fill: #cdbdf5; }
+    .cap { font-size: 11px; fill: #8f846d; }
+    .pow { font-size: 11px; font-weight: 400; fill: #b9ab8c; }
+
+    /* devil fruit: ASCII frames, swirls carry the one accent */
+    .art text { font-size: 8.4px; white-space: pre; }
+    .b1 { fill: #5a5244; } .b2 { fill: #9a8d72; } .b3 { fill: #e9dcc0; }
+    .s1 { fill: #5d42a3; } .s2 { fill: #9466f0; } .s3 { fill: #c7adff; }
+
+    /* one authored arrival: poster settles, WANTED stamps, bounty rolls up. Then only the fruit and the sea move. */
+    .poster { animation: settle .7s cubic-bezier(.16,1,.3,1) both; }
+    .stamp  { transform-box: fill-box; transform-origin: center; animation: stamp .55s .2s cubic-bezier(.2,1.3,.4,1) both; }
+    .art    { animation: fade .8s .35s ease-out both; }
+    .in     { animation: rise .6s cubic-bezier(.16,1,.3,1) both; animation-delay: var(--d); }
+    .dg     { animation: roll 1.7s cubic-bezier(.16,1,.3,1) both; }
+    .sea text { font-size: 9px; white-space: pre; }
+    .w0 { fill: #172742; } .e0 { fill: #2e466b; } .f0 { fill: #5d7396; }
+    .w1 { fill: #1d3050; } .e1 { fill: #3f5c88; } .f1 { fill: #7b92b3; }
+    .w2 { fill: #233c66; } .e2 { fill: #4d71a6; } .f2 { fill: #98adca; }
+    .w3 { fill: #27467a; } .e3 { fill: #5b86bf; } .f3 { fill: #c3d2e6; }
+    .w4 { fill: #2f62ad; } .e4 { fill: #9cc3f0; } .f4 { fill: #f4f7fb; }
+    .of     { opacity: 0; animation: frame96 8s steps(1,end) infinite; }
+    .cf     { opacity: 0; animation: frame 3.24s steps(1,end) infinite; }
+
+    @keyframes settle { from { opacity: 0; transform: translateY(8px); } }
+    @keyframes stamp  { from { opacity: 0; transform: scale(1.3); } 60% { opacity: 1; } }
+    @keyframes fade   { from { opacity: 0; } }
+    @keyframes rise   { from { opacity: 0; transform: translateY(6px); } }
+    @keyframes roll   { from { transform: translateY(0); } }
+    @keyframes frame96 { 0% { opacity: 1; } 1.0417% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes frame  { 0% { opacity: 1; } 2.778% { opacity: 0; } 100% { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .cf0, .of0 { opacity: 1; }
+    }
+  </style>
+
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/>
+      <feColorMatrix values="0 0 0 0 .91  0 0 0 0 .86  0 0 0 0 .75  0 0 0 .07 0"/>
+    </filter>
+    <clipPath id="bclip"><rect x="440" y="294" width="380" height="50"/></clipPath>
+  </defs>
+
+  <clipPath id="card"><rect width="860" height="820" rx="16"/></clipPath>
+  <g clip-path="url(#card)">
+  <rect width="860" height="820" fill="#0b1220"/>
+
+  <!-- a rough ASCII sea under the poster -->
+  <g class="sea">
+{{SEA}}
+  </g>
+
+  <g class="poster">
+    <rect x="24" y="24" width="812" height="552" rx="6" fill="#15141c" stroke="#2c2836"/>
+    <rect x="24" y="24" width="812" height="552" rx="6" filter="url(#grain)"/>
+    <rect x="36" y="36" width="788" height="528" fill="none" stroke="#3a3446"/>
+
+    <path d="M64 92H212M648 92H796" stroke="#4a4356" stroke-width="1.5"/>
+    <text class="rye stamp" x="430" y="122" font-size="80" letter-spacing="8" text-anchor="middle">WANTED</text>
+
+    <!-- portrait frame: the fruit stands where the face would be -->
+    <rect x="64" y="150" width="300" height="300" fill="#100f16" stroke="#4a4356" stroke-width="1.5"/>
+    <rect x="71" y="157" width="286" height="286" fill="none" stroke="#2c2836"/>
+    <g class="art">
+{{FRUIT}}
+    </g>
+    <text class="rye" x="214" y="486" font-size="21" style="fill:#a77bff" text-anchor="middle">Kodo Kodo no Mi</text>
+    <text class="cap" x="214" y="506" text-anchor="middle">the Code-Code Fruit, Paramecia</text>
+    <text class="pow" x="214" y="532" text-anchor="middle">Eater bends code into any form: UI, APIs,</text>
+    <text class="pow" x="214" y="548" text-anchor="middle">and the databases beneath. Can't swim.</text>
+
+    <text class="doa" x="404" y="174">DEAD OR ALIVE</text>
+    <text class="rye" x="402" y="230" font-size="46">ABDUL BASIT</text>
+    <text class="epi" x="404" y="258">"The Stackwright", captain of the Kodo Pirates</text>
+
+    <text class="bty" x="404" y="334">B</text>
+    <path d="M415 292v48M424 292v48" stroke="#a77bff" stroke-width="2.5"/>
+    <g class="jr in" style="--d:.5s">
+      <g transform="translate(760 314)" stroke-linecap="round" stroke-linejoin="round">
+        <clipPath id="cran"><path d="M-22 2C-22-27 22-27 22 2C22 10 18 14 14 15V24Q14 28 10 28H-10Q-14 28-14 24V15C-18 14-22 10-22 2Z"/></clipPath>
+        <path d="M-36-32L36 34M36-32L-36 34" stroke="#e9dcc0" stroke-width="7"/>
+        <g fill="#e9dcc0"><circle cx="-32.7" cy="-35.3" r="5.2"/><circle cx="-39.3" cy="-28.7" r="5.2"/><circle cx="39.3" cy="30.7" r="5.2"/><circle cx="32.7" cy="37.3" r="5.2"/><circle cx="39.3" cy="-28.7" r="5.2"/><circle cx="32.7" cy="-35.3" r="5.2"/><circle cx="-32.7" cy="37.3" r="5.2"/><circle cx="-39.3" cy="30.7" r="5.2"/></g>
+        <g transform="translate(0 -3) scale(1.4)">
+        <path d="M-22 2C-22-27 22-27 22 2C22 10 18 14 14 15V24Q14 28 10 28H-10Q-14 28-14 24V15C-18 14-22 10-22 2Z" fill="#e9dcc0" stroke="#15141c" stroke-width="2.2"/>
+        <rect x="-24" y="-26" width="48" height="15" fill="#a77bff" clip-path="url(#cran)"/>
+        <path d="M20-16l12-6-1 10zM20-13l11 6-7 5z" fill="#a77bff"/>
+        <path d="M-5-5l-7 6 7 6M5-5l7 6-7 6M2 8l-4 8" fill="none" stroke="#15141c" stroke-width="4.5"/>
+        <path d="M-6 20v8M-2 20v8M2 20v8M6 20v8" stroke="#15141c" stroke-width="2"/>
+      </g>
+      </g>
+    </g>
+{{BOUNTY}}
+
+{{STATS}}
+    <path d="M404 426H800" stroke="#2c2836"/>
+{{CHIPS}}
+  </g>
+  </g>
+</svg>
