@@ -6,6 +6,12 @@
 
 Edit `SKILLS` and `WEIGHTS` (bounty formula) at the top of `main.py`.
 Local preview without network: `python main.py --test` (sample stats).
-Tune the fruit shape: `python main.py --ascii 0` prints a frame.
 
-Fonts: Rye (Sorkin Type) and JetBrains Mono, both SIL Open Font License, subset to ASCII.
+- `template.svg`: layout, colours and text.
+- `sea.py`: the waves. `LAYERS` sets the height, number, speed and colour of each row.
+- `assets/paper.webp`: the aged paper texture behind the poster.
+- `story.py`: the opening story (about 12 seconds). `T` at the top sets the beats. The hero's frames are in `assets/hero.json`, rendered in `studio/`; the ship is drawn in `ship.py`. It replays on every page load, and is skipped for people who turn animations off.
+- `fruit.py`: the devil fruit, Kumi Kumi no Mi (Weave-Weave Fruit). Its three strands are front end, back end and databases. Only rerun it to change the fruit: `pip install numpy pillow`, then `python fruit.py` (takes a few minutes, writes `assets/fruit.json`).
+
+Fonts: Ultra (Apache License 2.0) and Zilla Slab (SIL Open Font License), subset to basic Latin.
+The hero is based on a VRoid Studio sample model, released as CC0.

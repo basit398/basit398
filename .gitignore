@@ -1,1 +1,7 @@
 __pycache__/
+studio/app/
+studio/m/
+studio/out/
+studio/ed_*/
+studio/b_*.js
+studio/fruit.webp
